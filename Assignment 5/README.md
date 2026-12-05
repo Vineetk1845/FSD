@@ -1,60 +1,190 @@
-# Calculator
+# 🧮 Calculator Web Application
 
-A clean, responsive web-based calculator application built with vanilla HTML, CSS, and JavaScript. It supports standard arithmetic, chained expressions, context-aware percentage calculations, expression history, and full keyboard input.
+A clean, responsive web-based Calculator Application developed using **HTML5, CSS3, and JavaScript**. It performs basic arithmetic operations, percentage calculations, decimal calculations, and supports keyboard input with error handling.
 
-## Technologies
+## 👨‍🎓 Student Details
 
-- **HTML** (`Calculator/index.html`) — Semantic layout for the display, history bar, and 4-column button grid
-- **CSS** (`Calculator/style.css`) — Flexbox centering, CSS Grid button layout, color-coded controls, and mobile responsiveness
-- **JavaScript** (`Calculator/script.js`) — Stateful calculation engine, percentage logic, error handling, and keyboard event listeners
+- **Name:** Vineet Kaldate
+- **PRN:** 202401110074
+- **Programme:** Third Year B.Tech AIML
+- **Subject:** Advanced Full Stack Development Lab
+- **Subject Code:** 2304334L
+- **Assignment:** Calculator Web Application
 
-## Features and Functionality
+---
 
-- **Standard Arithmetic:** Supports addition (`+`), subtraction (`−`), multiplication (`×`), and division (`÷`) with chained operation evaluation.
-- **Context-Aware Percentage (`%`):**
-  - Standalone percentage (e.g., `60%` evaluates to `0.6`).
-  - Addition and subtraction percentages (e.g., `100 + 10%` evaluates to `110`, `100 - 10%` evaluates to `90`).
-  - Multiplication and division percentages (e.g., `200 * 50%` evaluates to `100`, `100 / 50%` evaluates to `200`).
-- **Expression History Display:** Displays the active expression and completed equation in the history line above the main read-only display.
-- **Clear Controls:**
-  - `AC` (All Clear): Resets the current input, previous operand, operator, percentage state, and expression history.
-  - `C` (Clear): Removes the last entered digit/percentage flag or resets after a result or error.
-- **Input & Error Handling:**
-  - Prevents multiple decimal points in a single operand.
-  - Rounds floating-point results to 10 decimal places (`Math.round(num * 1e10) / 1e10`) to avoid precision artifacts.
-  - Catches division by zero (including percentage division by `0%`) and displays `Error` with a `"Cannot divide by zero"` message.
-- **Keyboard Support:**
-  - `0`–`9`, `.` — Enter numbers and decimal points
-  - `+`, `-`, `*`, `/`, `%` — Select operators or apply percentage
-  - `Enter` or `=` — Evaluate the expression
-  - `Backspace` — Clear last entry (`C`)
-  - `Escape` — All clear (`AC`)
-- **Responsive Design:** Adapts cleanly to narrow viewports (`<= 400px`).
+## 🎯 Objectives
 
-## Project Structure
+- Develop a calculator using HTML5, CSS3, and JavaScript.
+- Implement basic arithmetic operations.
+- Perform percentage and decimal calculations.
+- Implement Clear (C) and All Clear (AC) functionality.
+- Use JavaScript event handling and DOM manipulation.
+- Handle invalid inputs and division-by-zero errors.
+- Design a responsive and user-friendly interface.
+
+---
+
+## ✨ Features
+
+- **Numeric Keypad:** Supports numbers from 0–9.
+- **Addition (+):** Performs addition operations.
+- **Subtraction (−):** Performs subtraction operations.
+- **Multiplication (×):** Performs multiplication operations.
+- **Division (÷):** Performs division operations.
+- **Percentage (%):** Supports percentage calculations.
+- **Decimal Support:** Allows decimal number calculations.
+- **Clear (C):** Clears the current entry.
+- **All Clear (AC):** Resets the entire calculator.
+- **Error Handling:** Displays an error for division by zero.
+- **Calculation History:** Displays the current expression and completed calculation.
+- **Keyboard Support:** Allows calculations using the keyboard.
+- **Responsive Design:** Adjusts the calculator layout for smaller screens.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Creates calculator structure and buttons. |
+| CSS3 | Provides styling and responsive layout. |
+| JavaScript | Implements calculator operations and logic. |
+| DOM | Dynamically updates the calculator display. |
+| GitHub | Source code management and hosting. |
+
+---
+
+## 📂 Project Structure
 
 ```text
-.
+Calculator_FSD-main/
+│
 ├── README.md
+│
 └── Calculator/
-    ├── index.html   # Calculator UI structure and button controls
-    ├── style.css    # Styling, button states, and responsive media query
-    └── script.js    # Arithmetic, percentage logic, and keyboard shortcuts
+    ├── index.html
+    ├── style.css
+    └── script.js
 ```
 
-## Running Locally
+---
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Kamakhya07/Calculator_FSD.git
-   cd Calculator_FSD
-   ```
+## ⚙️ Installation and Setup
 
-2. Open the app in your browser using either option:
-   - **Direct open:** Double-click `Calculator/index.html` (or open it from your browser's file menu).
-   - **Local static server:**
-     ```bash
-     cd Calculator
-     python -m http.server 8000
-     ```
-     Then visit `http://localhost:8000` in your browser.
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### Step 2: Open Project Folder
+
+```bash
+cd Calculator_FSD-main
+```
+
+### Step 3: Open Calculator Folder
+
+```bash
+cd Calculator
+```
+
+### Step 4: Run the Application
+
+Open `index.html` in your web browser.
+
+Alternatively, run a local server:
+
+```bash
+python -m http.server 8000
+```
+
+Open the following address in your browser:
+
+```text
+http://localhost:8000
+```
+
+---
+
+## 🔄 Application Working
+
+1. The user opens the Calculator Web Application.
+2. The calculator interface displays numeric and arithmetic buttons.
+3. The user enters numbers using the keypad.
+4. JavaScript event listeners detect button clicks.
+5. Calculator functions process the selected operations.
+6. JavaScript performs the required mathematical calculations.
+7. DOM manipulation dynamically updates the calculator display.
+8. The final result is displayed on the screen.
+9. Invalid calculations, such as division by zero, display an error.
+
+---
+
+## 🧮 Operations Supported
+
+| Operation | Example | Output |
+|---|---|---|
+| Addition | 25 + 15 | 40 |
+| Subtraction | 50 - 20 | 30 |
+| Multiplication | 12 × 5 | 60 |
+| Division | 100 ÷ 4 | 25 |
+| Percentage | 200% | 2 |
+| Decimal | 12.5 + 7.5 | 20 |
+| Negative Numbers | 10 - 25 | -15 |
+| Division by Zero | 10 ÷ 0 | Error |
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Key | Function |
+|---|---|
+| 0–9 | Enter numbers |
+| . | Decimal point |
+| + | Addition |
+| - | Subtraction |
+| * | Multiplication |
+| / | Division |
+| % | Percentage |
+| Enter | Calculate result |
+| Backspace | Clear current entry (C) |
+| Escape | Reset calculator (AC) |
+
+---
+
+## 🧪 Testing
+
+The following test cases are used to verify the calculator:
+
+| Test Case | Expected Result |
+|---|---|
+| Addition | Correct sum displayed |
+| Subtraction | Correct difference displayed |
+| Multiplication | Correct product displayed |
+| Division | Correct quotient displayed |
+| Percentage | Correct percentage result |
+| Decimal Calculation | Correct decimal result |
+| Clear (C) | Current entry cleared |
+| All Clear (AC) | Calculator completely reset |
+| Division by Zero | Error message displayed |
+| Multiple Decimal Points | Additional decimal point prevented |
+
+---
+
+## 📌 Result
+
+Successfully developed a responsive Calculator Web Application using HTML5, CSS3, and JavaScript. The application performs arithmetic operations, percentage calculations, and decimal calculations. It also demonstrates event handling, JavaScript functions, operators, DOM manipulation, input validation, keyboard support, and error handling.
+
+---
+
+## 🚀 Future Enhancements
+
+- Add scientific calculator operations.
+- Implement calculation history storage.
+- Add dark and light themes.
+- Support additional mathematical functions.
+- Improve accessibility and keyboard navigation.
+
+---
