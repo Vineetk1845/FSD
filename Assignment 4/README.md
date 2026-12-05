@@ -222,7 +222,3 @@ Successfully developed a Weather Station Dashboard using Node.js and Express.js.
 - Add automatic weather updates.
 
 ---
-
-**Developed by Vineet Kaldate**  
-**PRN: 202401110074**  
-**Third Year B.Tech AIML**
