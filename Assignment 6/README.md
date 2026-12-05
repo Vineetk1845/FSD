@@ -1,152 +1,369 @@
-# TaskFlow
+# TaskFlow – REST API Based Task Management System
 
-TaskFlow is a browser based todo list backed by an Express REST API and MongoDB. This repository upgrades the existing app for Assignment 6 while retaining its frontend, styling, filters, sorting, statistics and bulk clear-completed action.
+**Assignment 6 | REST API Development with MongoDB and Postman**
 
-## Assignment 6 objectives
+TaskFlow is a web-based To-Do List and Task Management System developed using Node.js, Express.js and MongoDB. It allows users to create, view, update, delete, organize and track their daily tasks through an interactive interface backed by REST API services.
 
-The project demonstrates REST CRUD, MongoDB persistence with Mongoose, server-side validation, Express routers and middleware, Postman checks, automated endpoint tests, and deployment preparation. See [ASSIGNMENT_6_CHECKLIST.md](ASSIGNMENT_6_CHECKLIST.md) for verification state; untested external behavior is marked pending.
+## Student Information
 
-## Technologies and features
+| Detail | Information |
+|---|---|
+| Student Name | Vineet Kaldate |
+| PRN | 202401110074 |
+| Programme | Third Year B.Tech AIML |
+| Subject | Advanced Full Stack Development Lab |
+| Subject Code | 2304334L |
+| Assignment | Assignment 6 |
 
-- Node.js, Express 5, Mongoose 9, MongoDB Atlas and dotenv
-- HTML, CSS and browser JavaScript (existing UI preserved)
-- Jest and Supertest for isolated API tests
-- `npm run verify:atlas` for a separate database connection and write/read/delete check
-- Postman v2.1 collection and local environment
-- CRUD endpoints, task filters/sorts, completion toggle, statistics and bulk deletion
-- Server validation, centralized JSON errors, request logging, production-safe error messages
+---
 
-## Project structure
+## 1. Project Overview
+
+TaskFlow helps users organize their daily activities by maintaining task records in a MongoDB database.
+
+Each task contains information such as:
+- Task title
+- Description
+- Priority level
+- Category
+- Completion status
+- Due date
+
+The application provides an interactive dashboard where users can add new tasks, view existing tasks, search, filter, sort and manage task completion.
+
+The backend exposes RESTful API endpoints that communicate with MongoDB through Mongoose.
+
+## 2. Key Features
+
+- Create new tasks.
+- Retrieve all saved tasks.
+- View individual task details.
+- Update existing task information.
+- Partially update task properties.
+- Delete individual tasks.
+- Delete all completed tasks.
+- Set task priority (Low, Medium, High).
+- Organize tasks using categories.
+- Track completed and pending tasks.
+- Filter tasks by completion status.
+- Sort tasks by priority, due date and name.
+- View task statistics.
+- Validate incoming API data.
+- Handle invalid requests and server errors.
+
+## 3. Technology Stack
+
+| Technology | Implementation |
+|---|---|
+| Node.js | Backend JavaScript runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Cloud database |
+| Mongoose | Database schema and model management |
+| HTML5 | Frontend structure |
+| CSS3 | User interface styling |
+| JavaScript | Frontend functionality |
+| Postman | REST API testing |
+| Jest | Backend testing |
+| Supertest | HTTP endpoint testing |
+| Render | Cloud deployment platform |
+
+## 4. Project Architecture
+
+The application follows a modular structure that separates the frontend, backend routes, database model and middleware.
 
 ```text
-server.js                              dotenv, middleware, database startup
-models/Todo.js                         Mongoose Todo schema (todos collection)
-routes/tasks.js                        Task CRUD and preserved bulk-delete route
-routes/stats.js                        Dashboard statistics
-middleware.js                          Request logging, 404 and error handling
-tests/tasks.test.js                    Jest + Supertest API tests with mocked model
-postman/TaskFlow.postman_collection.json
-postman/TaskFlow.postman_environment.json
-public/index.html, style.css, app.js   Existing TaskFlow frontend
-.env.example                           Safe environment template
-ASSIGNMENT_6_CHECKLIST.md               Requirement status and evidence
+taskflow-main/
+│
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+│
+├── models/
+│   └── Todo.js
+│
+├── routes/
+│   ├── tasks.js
+│   └── stats.js
+│
+├── tests/
+│   └── tasks.test.js
+│
+├── postman/
+│   ├── TaskFlow.postman_collection.json
+│   └── TaskFlow.postman_environment.json
+│
+├── scripts/
+│   └── verify-atlas.js
+│
+├── middleware.js
+├── server.js
+├── package.json
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## MongoDB Atlas setup
+## 5. REST API Implementation
 
-1. Create an Atlas cluster, database user and network access rule for your development machine/deployment host.
-2. Copy `.env.example` to `.env` and set `MONGO_URI` to the cluster connection string. Use the cluster host and credentials from Atlas; do not include a database name in the URI because `MONGO_DB_NAME` selects the database.
-3. Set `MONGO_DB_NAME=taskflow_db` for the database configured for this copy of TaskFlow. The model explicitly uses the `todos` collection.
-4. `.env` is ignored by Git. Never commit it or paste its credentials into source, README, Postman exports or logs.
+The backend provides the following API endpoints:
 
-`server.js` awaits `mongoose.connect()` before listening. Connection failures stop startup with a generic message; secrets and driver details are not logged. The actual Atlas connection and persistence status are recorded separately in the checklist.
-
-## Installation and local execution
-
-Requires Node.js 18+ and npm.
-
-```powershell
-npm install
-Copy-Item .env.example .env
-# Edit .env and supply your Atlas settings
-npm start
-```
-
-Open <http://localhost:5000>. For development, `npm run dev` starts the same server. The default port is 5000; `PORT` overrides it. The API is also available at `/api`.
-
-## REST API
-
-All responses are JSON. Successful task responses retain `{ "success": true, "task": ... }` and collection responses retain `{ "success": true, "tasks": [...] }` for compatibility with the current frontend.
-
-| Method | Endpoint | Result |
+| HTTP Method | API Endpoint | Functionality |
 |---|---|---|
-| POST | `/api/tasks` | Create task (201) |
-| GET | `/api/tasks` | List tasks (200); supports `filter=active\|completed`, `priority`, `category`, `sort=priority\|dueDate\|name` |
-| GET | `/api/tasks/:id` | Get one task (200) |
-| PUT | `/api/tasks/:id` | Replace task fields; title is required (200) |
-| PATCH | `/api/tasks/:id` | Update supplied fields only (200) |
-| DELETE | `/api/tasks/:id` | Delete one task (200) |
-| GET | `/api/stats` | Counts: `total`, `completed`, `active`, `highPriority` (200) |
-| DELETE | `/api/tasks/completed/all` | Existing UI action to delete completed tasks (200) |
+| POST | `/api/tasks` | Create a new task |
+| GET | `/api/tasks` | Retrieve all tasks |
+| GET | `/api/tasks/:id` | Retrieve a task by ID |
+| PUT | `/api/tasks/:id` | Update complete task details |
+| PATCH | `/api/tasks/:id` | Update selected task fields |
+| DELETE | `/api/tasks/:id` | Delete a particular task |
+| GET | `/api/stats` | Retrieve task statistics |
+| DELETE | `/api/tasks/completed/all` | Delete all completed tasks |
 
-Example create body:
+### Example: Create a Task
+
+**Request:**
+
+`POST /api/tasks`
 
 ```json
 {
-  "task": "Submit Assignment 6",
-  "description": "Verify the API and Postman collection",
+  "task": "Complete Assignment 6",
+  "description": "Develop and test REST API",
   "priority": "high",
-  "category": "Study",
+  "category": "College",
   "isCompleted": false,
-  "dueDate": "2026-12-12"
+  "dueDate": "2026-12-07"
 }
 ```
 
-Example response:
+**Response:**
 
 ```json
 {
   "success": true,
   "task": {
-    "_id": "64b000000000000000000001",
-    "task": "Submit Assignment 6",
-    "description": "Verify the API and Postman collection",
+    "_id": "generated_mongodb_id",
+    "task": "Complete Assignment 6",
+    "description": "Develop and test REST API",
     "priority": "high",
-    "category": "Study",
-    "isCompleted": false,
-    "dueDate": "2026-12-12T00:00:00.000Z",
-    "createdAt": "2026-12-05T00:00:00.000Z",
-    "updatedAt": "2026-12-05T00:00:00.000Z"
+    "category": "College",
+    "isCompleted": false
   }
 }
 ```
 
-The dates and ID above are illustrative. Error responses use `{ "success": false, "message": "..." }`. Invalid input/IDs return 400, missing resources return 404, and unexpected failures return 500.
+The ID and timestamp values are generated by the database.
 
-## Data model and validation
+## 6. MongoDB Database Design
 
-`models/Todo.js` defines `task` (required, trimmed, 1–120 chars), `description` (up to 500 chars), `priority` (`low`, `medium`, `high`), `category` (up to 80 chars), `isCompleted` (Boolean), `dueDate` (Date), and timestamps (`createdAt`, `updatedAt`). Defaults preserve existing TaskFlow behavior: medium priority, General category, incomplete, and no due date. The model targets the existing `todos` collection.
+TaskFlow uses MongoDB Atlas for persistent storage and Mongoose for database interaction.
 
-`routes/tasks.js` rejects empty titles, unknown fields, invalid types, priorities, dates, and oversized text before writes. Mongoose validators also run on updates. ObjectIds are checked before lookups; missing records return 404. CRUD operations use Mongoose model methods.
+**Database Name:** `taskflow_db`
 
-## Middleware and errors
+**Collection Name:** `todos`
 
-`server.js` configures `express.json()`, `express.urlencoded()` and `express.static()`, then mounts Express routers. `middleware.js` logs method/path/status/duration, handles unmatched routes, and returns a consistent JSON error shape. In production, unexpected errors return a generic message without stack traces or database details. Mongo connection failures are handled before the server begins accepting requests.
+### Task Schema
 
-## Postman collection
+| Field | Data Type | Description |
+|---|---|---|
+| task | String | Task title |
+| description | String | Task description |
+| priority | String | Low, Medium or High |
+| category | String | Task category |
+| isCompleted | Boolean | Completion status |
+| dueDate | Date | Task deadline |
+| createdAt | Date | Creation timestamp |
+| updatedAt | Date | Last update timestamp |
 
-1. In Postman, import `postman/TaskFlow.postman_collection.json` and optionally `postman/TaskFlow.postman_environment.json`.
-2. Select **TaskFlow Local** or set the collection `baseUrl` to `http://localhost:5000` (or your deployed URL).
-3. Start the server, then run the collection in order. **Create Task** saves `taskId`; the read/update/delete requests reuse it.
-4. The collection includes all seven required API operations and four invalid/missing-resource cases, with status and response assertions.
+Mongoose schema validation ensures that task information follows the defined structure before database operations are performed.
 
-Postman collection assertions are supplied but must be executed in Postman/Newman to claim Postman test execution; consult the checklist.
+## 7. Middleware and Error Handling
 
-## Automated tests
+The application implements Express middleware for request processing and error management.
 
-```powershell
+- **express.json():** Parses incoming JSON requests.
+- **express.urlencoded():** Processes URL-encoded form data.
+- **express.static():** Serves frontend files.
+- **Request Logger:** Records incoming requests and response details.
+- **404 Middleware:** Handles unavailable API routes.
+- **Error Handler:** Returns structured JSON error responses.
+
+### Data Validation
+
+The application checks:
+- Task title is required.
+- Task title must contain 1–120 characters.
+- Description cannot exceed 500 characters.
+- Category cannot exceed 80 characters.
+- Priority must be low, medium or high.
+- Completion status must be Boolean.
+- Due date must be valid.
+- MongoDB ObjectId must be valid.
+
+## 8. Postman API Testing
+
+A Postman collection is included in the project for testing the REST API.
+
+**Collection:** `TaskFlow.postman_collection.json`
+
+**Environment:** `TaskFlow.postman_environment.json`
+
+The collection includes requests for:
+1. Creating a task.
+2. Retrieving all tasks.
+3. Retrieving a task by ID.
+4. Updating task details.
+5. Partially updating a task.
+6. Deleting a task.
+7. Retrieving task statistics.
+8. Testing invalid inputs and missing records.
+
+### Import Instructions
+
+1. Open Postman.
+2. Select Import.
+3. Choose the collection JSON file from the `postman` folder.
+4. Import the environment JSON file.
+5. Select the TaskFlow Local environment.
+6. Start the backend server.
+7. Execute the API requests.
+
+The local base URL is:
+
+```text
+http://localhost:5000
+```
+
+For cloud testing, change the `baseUrl` variable to your deployed API URL.
+
+## 9. Installation and Execution
+
+### Requirements
+
+- Node.js 18 or above
+- npm
+- MongoDB Atlas account
+- Postman
+
+### Step 1: Clone Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### Step 2: Open Project
+
+```bash
+cd taskflow-main
+```
+
+### Step 3: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 4: Configure Environment Variables
+
+Create a `.env` file using `.env.example` as a reference.
+
+```env
+MONGO_URI=your_mongodb_connection_string
+MONGO_DB_NAME=taskflow_db
+PORT=5000
+NODE_ENV=development
+```
+
+Replace the MongoDB connection string with your actual MongoDB Atlas connection string.
+
+### Step 5: Start Application
+
+```bash
+npm start
+```
+
+The application runs at:
+
+```text
+http://localhost:5000
+```
+
+## 10. Automated Testing
+
+The project includes Jest and Supertest for backend API testing.
+
+Run the test suite using:
+
+```bash
 npm test
 ```
 
-`tests/tasks.test.js` uses Jest and Supertest. It mocks the Mongoose model, so API behavior tests are isolated and cannot write to the configured Atlas database. They cover POST, GET collection/item, PUT, PATCH, DELETE, validation, malformed IDs, missing records and statistics. This mock suite verifies route behavior; it does not prove Atlas connectivity or database persistence. To check Atlas without changing the configured application database, run `npm run verify:atlas`. It connects to a separate database named `<MONGO_DB_NAME>_assignment6_test`, creates and reads back one generated record, then removes only that record. Do not use the checker if the Atlas account lacks permission to create a separate test database.
+The tests cover:
+- Task creation.
+- Retrieving task records.
+- Updating task details.
+- Deleting tasks.
+- Invalid input validation.
+- Invalid task IDs.
+- Missing task handling.
+- Statistics endpoint.
 
-## GitHub
+The automated API tests use a mocked database model, while the separate Atlas verification script checks database connectivity and persistence.
 
-```powershell
-git status
-git add .
-git commit -m "Complete Assignment 6 REST API upgrade"
-git push
+To run the Atlas verification:
+
+```bash
+npm run verify:atlas
 ```
 
-Confirm `.env` is absent from the staged files before pushing. `.gitignore` excludes it.
+## 11. Cloud Deployment
 
-## Render deployment
+The application is prepared for deployment on Render.
 
-1. Push the project to GitHub and create a Render **Web Service** for the repository.
-2. Use build command `npm install` and start command `npm start`.
-3. In Render **Environment**, set `MONGO_URI` to the Atlas connection URI, `MONGO_DB_NAME` to `taskflow_db`, and `NODE_ENV` to `production`. Render supplies `PORT`.
-4. Allow the Render service to reach Atlas using an appropriate Atlas network access policy, then deploy.
-5. Verify the deployed root page, `/api/tasks`, and `/api/stats`; run the Postman collection against the Render base URL.
+### Deployment Configuration
 
-Deployment is prepared in code and documented; no live deployment is claimed. Use a restricted Atlas network rule where possible and keep credentials only in Render's environment settings.
+| Setting | Value |
+|---|---|
+| Platform | Render |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Database | MongoDB Atlas |
+
+### Deployment Steps
+
+1. Push the project to GitHub.
+2. Open Render.
+3. Create a new Web Service.
+4. Connect your GitHub repository.
+5. Configure the build and start commands.
+6. Add MongoDB environment variables.
+7. Deploy the application.
+8. Test the deployed API endpoints.
+
+**GitHub Repository:** Add your repository link here.
+
+**Live Application:** Add your Render URL here.
+
+**API Endpoint:** Add your deployed `/api/tasks` URL here.
+
+## 12. Expected Output
+
+The TaskFlow application provides:
+
+- An interactive task management dashboard.
+- A form for creating new tasks.
+- A list of saved tasks.
+- Priority and category indicators.
+- Task completion management.
+- Search, filtering and sorting functionality.
+- Task statistics.
+- JSON responses from REST API endpoints.
+- Persistent task records through MongoDB.
+
+## 13. Conclusion
+
+TaskFlow demonstrates the development of a RESTful web application using Node.js, Express.js and MongoDB. It implements complete CRUD functionality, Mongoose schema validation, middleware, error handling and API testing through Postman.
+
+The project provides practical experience in backend development, database integration, REST API architecture and cloud deployment preparation.
+
+---
