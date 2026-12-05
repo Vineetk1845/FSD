@@ -1,49 +1,61 @@
-# 🌐 Vineet — AI & ML Student Portfolio
+# Weather Station Dashboard
 
-## B.Tech Artificial Intelligence & Machine Learning
+A Node.js and Express web application for checking current weather conditions for any city.
 
-Third Year — MIT Academy of Engineering (MITAOE)
+## Features
 
----
+- Search current weather by city name
+- Displays location, temperature (°C), humidity (%), weather condition, wind speed (km/h), and observation timestamp
+- Server-side input validation and request logging middleware
+- Fetches geocoding and forecast data from the [Open-Meteo](https://open-meteo.com/) API with automatic fallback to [wttr.in](https://wttr.in/)
+- No API key required
 
-## 🚀 Live Portfolio
+## Tech Stack
 
-### 👉 [🌐 View My Live Portfolio](https://vineetk1845.github.io/FSD/Assignment%201/)
+- **Backend:** Node.js, Express (`^5.3.0`)
+- **Frontend:** HTML, CSS, Vanilla JavaScript
+- **APIs:** Open-Meteo Geocoding & Forecast API, wttr.in (fallback)
 
----
+## Project Structure
 
-## 👨‍💻 About Me
+```text
+.
+├── public/
+│   ├── index.html
+│   └── style.css
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── server.js
+```
 
-I am a third-year B.Tech student specializing in Artificial Intelligence and Machine Learning. I enjoy building web applications, exploring AI and machine learning technologies, and developing practical projects.
+## Getting Started
 
-## 🛠️ Skills
+### Prerequisites
 
-- Python
-- C++
-- Java
-- HTML
-- CSS
-- JavaScript
-- React
-- Tailwind CSS
-- Machine Learning
-- SQL
-- Git / GitHub
+- [Node.js](https://nodejs.org/) (v18+ recommended for built-in `fetch` and `AbortSignal.timeout`)
 
-## 🚀 Projects
+### Installation & Running
 
-- GramAI – Smart Village Governance
-- Legal Lens
-- Obstacle Detection System
-- JanSahaAI – Scheme Bundle Optimizer
+1. Install dependencies:
 
-## 🎓 Education
+   ```bash
+   npm install
+   ```
 
-**B.Tech – Artificial Intelligence & Machine Learning**  
-MIT Academy of Engineering (MITAOE)  
-Third Year
+2. Start the server:
 
-## 🔗 Links
+   ```bash
+   npm start
+   ```
 
-- [GitHub](https://github.com/Vineetk1845/FSD)
-- [LinkedIn](https://www.linkedin.com/in/vineet-kaldate-9317ba316/)
+3. Open your browser at `http://localhost:3000` (or the port configured via the `PORT` environment variable).
+
+## API Endpoints
+
+- `GET /` — Serves the Weather Station Dashboard (`public/index.html`)
+- `POST /weather` — Accepts a `location` field (2–100 characters; letters, spaces, commas, dots, and hyphens) and returns current weather JSON (`city`, `temperature`, `humidity`, `condition`, `windSpeed`, `updated`)
+
+## License
+
+ISC
