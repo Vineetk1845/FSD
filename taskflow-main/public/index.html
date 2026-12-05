@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — To-Do List</title>
+    <meta name="description" content="TaskFlow is a modern, elegant to-do list app for managing your daily tasks with style." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+    <div class="app-wrapper">
+
+        <!-- ─── Header ──────────────────────────────────────────────────────── -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">✔</span>
+                    <span class="logo-text">TaskFlow</span>
+                </div>
+                <p class="header-subtitle">Stay organized, stay focused.</p>
+            </div>
+            <div class="header-stats" id="headerStats">
+                <div class="stat-chip" id="statTotal">
+                    <span class="stat-num">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-chip active" id="statActive">
+                    <span class="stat-num">0</span>
+                    <span class="stat-label">Active</span>
+                </div>
+                <div class="stat-chip done" id="statDone">
+                    <span class="stat-num">0</span>
+                    <span class="stat-label">Done</span>
+                </div>
+                <div class="stat-chip urgent" id="statUrgent">
+                    <span class="stat-num">0</span>
+                    <span class="stat-label">Urgent</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─── Add Task Form ────────────────────────────────────────────────── -->
+        <section class="add-section">
+            <div class="glass-card add-card">
+                <div class="add-card-header">
+                    <h2>Create New Task</h2>
+                    <button class="btn-icon" id="toggleFormBtn" title="Expand form">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                </div>
+
+                <form id="taskForm" class="task-form collapsed">
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="taskTitle">Task Title <span class="required">*</span></label>
+                            <input type="text" id="taskTitle" placeholder="e.g. Review project proposal..." autocomplete="off" maxlength="120" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="taskDesc">Description</label>
+                            <textarea id="taskDesc" placeholder="Add more details..." rows="2" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+                            <div class="custom-select">
+                                <select id="taskPriority">
+                                    <option value="low">🟢 Low</option>
+                                    <option value="medium" selected>🟡 Medium</option>
+                                    <option value="high">🔴 High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskCategory">Category</label>
+                            <input type="text" id="taskCategory" placeholder="e.g. Work, Personal..." list="categoryList" />
+                            <datalist id="categoryList">
+                                <option value="Work" />
+                                <option value="Personal" />
+                                <option value="Shopping" />
+                                <option value="Health" />
+                                <option value="Study" />
+                            </datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDueDate">Due Date</label>
+                            <input type="date" id="taskDueDate" />
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="clearFormBtn" class="btn btn-ghost">Clear</button>
+                        <button type="submit" id="submitTaskBtn" class="btn btn-primary">
+                            <span class="btn-icon-inner">+</span> Add Task
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ─── Controls Bar ─────────────────────────────────────────────────── -->
+        <section class="controls-bar">
+            <div class="search-box">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="searchInput" placeholder="Search tasks..." />
+            </div>
+
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all" id="filterAll">All</button>
+                <button class="filter-btn" data-filter="active" id="filterActive">Active</button>
+                <button class="filter-btn" data-filter="completed" id="filterCompleted">Completed</button>
+            </div>
+
+            <div class="sort-group">
+                <label for="sortSelect" class="sort-label">Sort:</label>
+                <div class="custom-select sm">
+                    <select id="sortSelect">
+                        <option value="createdAt">Newest</option>
+                        <option value="name">Name</option>
+                        <option value="priority">Priority</option>
+                        <option value="dueDate">Due Date</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-danger-ghost" id="clearCompletedBtn" title="Remove all completed tasks">
+                🗑 Clear Done
+            </button>
+        </section>
+
+        <!-- ─── Task List ─────────────────────────────────────────────────────── -->
+        <main class="task-list-section">
+            <div id="taskList" class="task-list">
+                <!-- tasks rendered here -->
+            </div>
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-illustration">📋</div>
+                <h3>All clear!</h3>
+                <p>No tasks here. Create one above to get started.</p>
+            </div>
+            <div id="loadingState" class="loading-state">
+                <div class="spinner"></div>
+                <span>Loading tasks…</span>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>TaskFlow &copy; 2026 — Built with Node.js, Express &amp; MongoDB</p>
+        </footer>
+    </div>
+
+    <!-- ─── Edit Modal ────────────────────────────────────────────────────────── -->
+    <div class="modal-overlay hidden" id="editModalOverlay">
+        <div class="modal glass-card" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+            <div class="modal-header">
+                <h3 id="editModalTitle">Edit Task</h3>
+                <button class="btn-icon" id="closeModalBtn" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="editForm" class="task-form">
+                <input type="hidden" id="editTaskId" />
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label for="editTitle">Task Title <span class="required">*</span></label>
+                        <input type="text" id="editTitle" maxlength="120" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label for="editDesc">Description</label>
+                        <textarea id="editDesc" rows="2" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="form-row three-col">
+                    <div class="form-group">
+                        <label for="editPriority">Priority</label>
+                        <div class="custom-select">
+                            <select id="editPriority">
+                                <option value="low">🟢 Low</option>
+                                <option value="medium">🟡 Medium</option>
+                                <option value="high">🔴 High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">Category</label>
+                        <input type="text" id="editCategory" list="editCategoryList" />
+                        <datalist id="editCategoryList">
+                            <option value="Work" />
+                            <option value="Personal" />
+                            <option value="Shopping" />
+                            <option value="Health" />
+                            <option value="Study" />
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDueDate">Due Date</label>
+                        <input type="date" id="editDueDate" />
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelEditBtn" class="btn btn-ghost">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ─── Toast Notification ────────────────────────────────────────────────── -->
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
